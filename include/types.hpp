@@ -2,6 +2,6 @@
 
 #include <lua.hpp>
 
-namespace jon::color {
+namespace jon::types {
     void add_table(lua_State* L);
 }

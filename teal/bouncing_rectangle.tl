@@ -2,14 +2,17 @@ package.path = package.path .. ";./teal/?.lua;./teal/?.tl"
 require("jon")
 
 local function f(n: table, prefix: string)
+    print(prefix, n)
+    prefix = prefix .. "."
+
     for k, v in pairs(n) do
-        if v is table then f(v, prefix .. tostring(k) .. ".")
+        if v ~= n and v is table then f(v, prefix .. tostring(k))
         else print(prefix .. tostring(k), v) end
     end
 end
 
 local function random_color(): jon.Color
-    return jon.Color.new(math.random(0, 255), math.random(0, 255), math.random(0, 255))
+    return jon.types.new_color(math.random(0, 255), math.random(0, 255), math.random(0, 255))
 end
 
 local rect: jon.Rect
@@ -23,14 +26,14 @@ local t: number
 local vt: number
 
 function jon.on_load()
-    jon.window.init(600, 600, "Cool game")
-    f(jon as table, "jon.")
+    jon.window.init(600, 600, "Cool Game")
+    f(jon as table, "jon")
 
     local width = jon.window.get_width() // 4
     local height = jon.window.get_height() // 4
-    rect = jon.Rect.new((jon.window.get_width() - width) / 2, (jon.window.get_height() - height) / 2, width, height)
+    rect = jon.types.new_rect((jon.window.get_width() - width) / 2, (jon.window.get_height() - height) / 2, width, height)
 
-    velocity = jon.math.vec2(jon.window.get_width() / 2, 0.0)
+    velocity = jon.types.new_vec2(jon.window.get_width() / 2, 0.0)
     gravity = jon.window.get_height() * 3
 
     src_color = random_color()
@@ -67,7 +70,7 @@ function jon.on_update(delta: number)
 end
 
 function jon.on_draw()
-    local color = jon.Color.new(
+    local color = jon.types.new_color(
         math.floor(jon.math.lerp(src_color.r, dst_color.r, t)),
         math.floor(jon.math.lerp(src_color.g, dst_color.g, t)),
         math.floor(jon.math.lerp(src_color.b, dst_color.b, t))

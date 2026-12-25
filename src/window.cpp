@@ -8,11 +8,16 @@ namespace jon::window {
     static int init(lua_State* L) {
         int argc = lua_gettop(L);
 
-        int width = argc < 1 ? 600 : lua_tointeger(L, 1);
-        int height = argc < 2 ? 600 : lua_tointeger(L, 2);
-        const char* title = argc < 3 ? "GAME" : lua_tostring(L, 3);
+        if (argc >= 2) {
+            int width = lua_tointeger(L, 1);
+            int height = lua_tointeger(L, 2);
+            SetWindowSize(width, height);
 
-        InitWindow(width, height, title);
+            if (argc == 3) {
+                SetWindowTitle(lua_tostring(L, 3));
+            }
+        }
+
         return 0;
     }
 

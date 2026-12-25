@@ -21,7 +21,6 @@ namespace jon::draw {
         int h = (int) lua_tonumber(L, -1);
 
         Color color = { 255, 255, 255, 255 };
-
         if (color_index != 0) {
             lua_getfield(L, color_index, "r");
             color.r = (unsigned char) lua_tointeger(L, -1);
@@ -37,10 +36,39 @@ namespace jon::draw {
         return 0;
     }
 
+    static int image(lua_State* L) {
+        int color_index = lua_gettop(L) < 3 ? 0 : 3;
+
+        Texture* image = (Texture*) lua_touserdata(L, 1);
+
+        lua_getfield(L, 2, "x");
+        lua_Number x = lua_tonumber(L, -1);
+        lua_getfield(L, 2, "y");
+        lua_Number y = lua_tonumber(L, -1);
+
+        Color color = { 255, 255, 255, 255 };
+        if (color_index != 0) {
+            lua_getfield(L, color_index, "r");
+            color.r = (unsigned char) lua_tointeger(L, -1);
+            lua_getfield(L, color_index, "g");
+            color.g = (unsigned char) lua_tointeger(L, -1);
+            lua_getfield(L, color_index, "b");
+            color.b = (unsigned char) lua_tointeger(L, -1);
+            lua_getfield(L, color_index, "a");
+            color.a = (unsigned char) lua_tointeger(L, -1);
+        }
+
+        DrawTexture(*image, x, y, color);
+        return 0;
+    }
+
     void add_table(lua_State* L) {
         lua_newtable(L);
 
-        add_functions_to_table(L, std::pair { rect, "rect" });
+        add_functions_to_table(L,
+            std::pair { rect, "rect" },
+            std::pair { image, "image" }
+        );
 
         lua_setfield(L, -2, "draw");
     }

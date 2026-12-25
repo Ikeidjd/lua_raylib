@@ -6,8 +6,7 @@
 #include <raylib.h>
 
 #include "window.hpp"
-#include "rect.hpp"
-#include "color.hpp"
+#include "types.hpp"
 #include "draw.hpp"
 #include "math.hpp"
 
@@ -37,8 +36,7 @@ namespace jon {
         // Adding the subtables
         // This requires the jon table to be at the top of the lua stack
         jon::window::add_table(L);
-        jon::rect::add_table(L);
-        jon::color::add_table(L);
+        jon::types::add_table(L);
         jon::draw::add_table(L);
         jon::math::add_table(L);
 
@@ -48,6 +46,8 @@ namespace jon {
 }
 
 int main() {
+    InitWindow(600, 600, "GAME");
+
     lua_State* L = lua_newstate(luaL_alloc, NULL, std::time(NULL));
     luaL_openlibs(L);
 

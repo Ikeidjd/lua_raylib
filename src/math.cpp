@@ -1,4 +1,4 @@
-#include "color.hpp"
+#include "math.hpp"
 
 #include "jon.hpp"
 
@@ -12,22 +12,11 @@ namespace jon::math {
         return 1;
     }
 
-    static int vec2(lua_State* L) {
-        lua_createtable(L, 0, 2);
-        lua_insert(L, 1);
-
-        lua_setfield(L, 1, "y");
-        lua_setfield(L, 1, "x");
-
-        return 1;
-    }
-
     void add_table(lua_State* L) {
         lua_newtable(L);
 
         add_functions_to_table(L,
-            std::pair { lerp, "lerp" },
-            std::pair { vec2, "vec2" }
+            std::pair { lerp, "lerp" }
         );
 
         lua_setfield(L, -2, "math");
