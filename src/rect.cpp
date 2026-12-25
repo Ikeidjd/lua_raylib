@@ -3,7 +3,7 @@
 #include "jon.hpp"
 
 namespace jon::rect {
-    int new_rect(lua_State* L) {
+    static int new_rect(lua_State* L) {
         lua_createtable(L, 0, 4);
         lua_insert(L, 1);
 

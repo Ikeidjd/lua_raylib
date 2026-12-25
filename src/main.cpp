@@ -8,20 +8,17 @@
 #include "window.hpp"
 #include "rect.hpp"
 #include "color.hpp"
-#include "graphics.hpp"
+#include "draw.hpp"
+#include "math.hpp"
 
 // A simple framework
-// jon.load() is called at the start; it may not be defined
-// jon.update(delta) is called in a loop; it must be defined
-
-#define JON_TABLE_NAME "jon"
-#define JON_LOAD_FUNCTION_NAME "load"
-#define JON_UPDATE_FUNCTION_NAME "update"
-#define JON_DRAW_FUNCTION_NAME "draw"
+// jon.on_load() is called at the start; it may not be defined
+// jon.on_update(delta) is called in a loop; it must be defined
+// jon.on_draw() is called in a loop; it must be defined
 
 namespace jon {
     int get_field(lua_State* L, const char* function_name) {
-        lua_getglobal(L, JON_TABLE_NAME);
+        lua_getglobal(L, "jon");
         int type = lua_getfield(L, -1, function_name);
         lua_remove(L, -2);
         return type;
@@ -42,7 +39,8 @@ namespace jon {
         jon::window::add_table(L);
         jon::rect::add_table(L);
         jon::color::add_table(L);
-        jon::graphics::add_table(L);
+        jon::draw::add_table(L);
+        jon::math::add_table(L);
 
         // Popping the jon table
         lua_pop(L, 1);
@@ -68,32 +66,32 @@ int main() {
     SetTraceLogLevel(LOG_ERROR);
     SetTargetFPS(60);
 
-    // jon.load() is called at the start
+    // jon.on_load() is called at the start
     // If it's not defined, it just doesn't do anything
-    if (jon::get_field(L, JON_LOAD_FUNCTION_NAME) == LUA_TNIL) {
+    if (jon::get_field(L, "on_load") == LUA_TNIL) {
         lua_pop(L, 1);
     } else if (jon::pcall(L) != LUA_OK) {
-        std::cout << "Error when calling jon.load(): " << lua_tostring(L, -1) << "\n";
+        std::cout << "Error when calling jon.on_load(): " << lua_tostring(L, -1) << "\n";
         return -1;
     }
 
-    // jon.update() is called in a loop
+    // jon.on_update() is called in a loop
     while (!WindowShouldClose()) {
-        jon::get_field(L, JON_UPDATE_FUNCTION_NAME);
+        jon::get_field(L, "on_update");
         lua_pushnumber(L, GetFrameTime());
 
         if (jon::pcall(L, 1) != LUA_OK) {
-            std::cout << "Error when calling jon.update(delta): " << lua_tostring(L, -1) << "\n";
+            std::cout << "Error when calling jon.on_update(delta): " << lua_tostring(L, -1) << "\n";
             return -1;
         }
 
         BeginDrawing();
         ClearBackground(Color { 0, 0, 0, 255 });
 
-        jon::get_field(L, JON_DRAW_FUNCTION_NAME);
+        jon::get_field(L, "on_draw");
 
         if (jon::pcall(L) != LUA_OK) {
-            std::cout << "Error when calling jon.draw(): " << lua_tostring(L, -1) << "\n";
+            std::cout << "Error when calling jon.on_draw(): " << lua_tostring(L, -1) << "\n";
             return -1;
         }
 

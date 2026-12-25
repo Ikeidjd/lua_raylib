@@ -5,7 +5,7 @@
 #include "jon.hpp"
 
 namespace jon::window {
-    int init(lua_State* L) {
+    static int init(lua_State* L) {
         int argc = lua_gettop(L);
 
         int width = argc < 1 ? 600 : lua_tointeger(L, 1);
@@ -16,10 +16,24 @@ namespace jon::window {
         return 0;
     }
 
+    static int get_width(lua_State* L) {
+        lua_pushinteger(L, GetScreenWidth());
+        return 1;
+    }
+
+    static int get_height(lua_State* L) {
+        lua_pushinteger(L, GetScreenHeight());
+        return 1;
+    }
+
     void add_table(lua_State* L) {
         lua_newtable(L);
 
-        add_functions_to_table(L, std::pair { init, "init" });
+        add_functions_to_table(L,
+            std::pair { init, "init" },
+            std::pair { get_width, "get_width" },
+            std::pair { get_height, "get_height" }
+        );
 
         lua_setfield(L, -2, "window");
     }

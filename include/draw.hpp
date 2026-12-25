@@ -2,8 +2,6 @@
 
 #include <lua.hpp>
 
-namespace jon::graphics {
-    int rect(lua_State* L);
-
+namespace jon::draw {
     void add_table(lua_State* L);
 }
