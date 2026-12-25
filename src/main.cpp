@@ -9,6 +9,7 @@
 #include "types.hpp"
 #include "draw.hpp"
 #include "math.hpp"
+#include "keyboard.hpp"
 
 // A simple framework
 // jon.on_load() is called at the start; it may not be defined
@@ -39,6 +40,7 @@ namespace jon {
         jon::types::add_table(L);
         jon::draw::add_table(L);
         jon::math::add_table(L);
+        jon::keyboard::add_table(L);
 
         // Popping the jon table
         lua_pop(L, 1);
@@ -46,6 +48,8 @@ namespace jon {
 }
 
 int main() {
+    SetTraceLogLevel(LOG_ERROR);
+    SetTargetFPS(60);
     InitWindow(600, 600, "GAME");
 
     lua_State* L = lua_newstate(luaL_alloc, NULL, std::time(NULL));
@@ -62,9 +66,6 @@ int main() {
         std::cout << lua_tostring(L, -1);
         return -1;
     }
-
-    SetTraceLogLevel(LOG_ERROR);
-    SetTargetFPS(60);
 
     // jon.on_load() is called at the start
     // If it's not defined, it just doesn't do anything

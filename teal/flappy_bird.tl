@@ -16,6 +16,10 @@ end
 function jon.on_update(delta: number)
     bird.vel_y = bird.vel_y + bird.acc_y * delta
     bird.pos.y = bird.pos.y + bird.vel_y * delta
+
+    if jon.keyboard.is_just_pressed("SPACE") then
+        bird.vel_y = -bird.acc_y * 1.5
+    end
 end
 
 function jon.on_draw()
