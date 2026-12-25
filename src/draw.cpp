@@ -37,28 +37,60 @@ namespace jon::draw {
     }
 
     static int image(lua_State* L) {
-        int color_index = lua_gettop(L) < 3 ? 0 : 3;
-
         Texture* image = (Texture*) lua_touserdata(L, 1);
 
         lua_getfield(L, 2, "x");
-        lua_Number x = lua_tonumber(L, -1);
+        float x = lua_tonumber(L, -1);
+        lua_pop(L, 1);
         lua_getfield(L, 2, "y");
-        lua_Number y = lua_tonumber(L, -1);
+        float y = lua_tonumber(L, -1);
+        lua_pop(L, 1);
 
-        Color color = { 255, 255, 255, 255 };
-        if (color_index != 0) {
-            lua_getfield(L, color_index, "r");
-            color.r = (unsigned char) lua_tointeger(L, -1);
-            lua_getfield(L, color_index, "g");
-            color.g = (unsigned char) lua_tointeger(L, -1);
-            lua_getfield(L, color_index, "b");
-            color.b = (unsigned char) lua_tointeger(L, -1);
-            lua_getfield(L, color_index, "a");
-            color.a = (unsigned char) lua_tointeger(L, -1);
+        float scale_x = 1.0f;
+        float scale_y = 1.0f;
+        if (lua_gettop(L) >= 3) {
+            lua_getfield(L, 3, "x");
+            scale_x = lua_tonumber(L, -1);
+            lua_pop(L, 1);
+            lua_getfield(L, 3, "y");
+            scale_y = lua_tonumber(L, -1);
+            lua_pop(L, 1);
         }
 
-        DrawTexture(*image, x, y, color);
+        float rotation = lua_gettop(L) < 4 ? 0.0 : lua_tonumber(L, 4);
+
+        int color_index = 5;
+        Color color = { 255, 255, 255, 255 };
+        if (lua_gettop(L) == color_index) {
+            lua_getfield(L, color_index, "r");
+            color.r = (unsigned char) lua_tointeger(L, -1);
+            lua_pop(L, 1);
+            lua_getfield(L, color_index, "g");
+            color.g = (unsigned char) lua_tointeger(L, -1);
+            lua_pop(L, 1);
+            lua_getfield(L, color_index, "b");
+            color.b = (unsigned char) lua_tointeger(L, -1);
+            lua_pop(L, 1);
+            lua_getfield(L, color_index, "a");
+            color.a = (unsigned char) lua_tointeger(L, -1);
+            lua_pop(L, 1);
+        }
+
+        Rectangle src = {
+            .x = 0,
+            .y = 0,
+            .width = (float) image->width,
+            .height = (float) image->height,
+        };
+
+        Rectangle dst = {
+            .x = (float) x * scale_x,
+            .y = (float) y * scale_y,
+            .width = (float) image->width * scale_x,
+            .height = (float) image->height * scale_y,
+        };
+
+        DrawTexturePro(*image, src, dst, { (float) image->width, (float) image->height }, rotation, color);
         return 0;
     }
 

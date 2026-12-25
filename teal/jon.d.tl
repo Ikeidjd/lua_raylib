@@ -28,16 +28,28 @@ global record jon
     end
 
     record window
-        init: function(width: number, height: number, title?: string)
-        init: function()
+        init: function(width: number, height: number, title?: string): window
+        init: function(): window
 
+        -- The values passed to init
+        get_init_width: function(): integer
+        get_init_height: function(): integer
+        set_init_width: function(init_width: integer): window
+        set_init_height: function(init_height: integer): window
+
+        -- The values accounting for user resizing
         get_width: function(): integer
         get_height: function(): integer
+        set_width: function(width: integer): window
+        set_height: function(height: integer): window
+
+        is_resizable: function(): boolean
+        set_resizable: function(b: boolean): window
     end
 
     record draw
         rect: function(rect: Rect, color?: Color)
-        image: function(image: Image, pos: Vec2, color?: Color)
+        image: function(image: Image, pos: Vec2, scale?: Vec2, rotation?: number, color?: Color)
     end
 
     record types

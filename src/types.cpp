@@ -64,7 +64,7 @@ namespace jon::types {
 
     static int image_get_height(lua_State* L) {
         Image* image = (Image*) lua_touserdata(L, 1);
-        lua_pushinteger(L, image->width);
+        lua_pushinteger(L, image->height);
         return 1;
     }
 
