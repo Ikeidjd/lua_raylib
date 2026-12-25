@@ -14,7 +14,7 @@ global record jon
         w: number
         h: number
 
-        new: function(x: number, y: number, w: number, h: number): Rect
+        new: function(x: number, y: number, w: number, h: number): self
     end
 
     record Color
@@ -23,7 +23,7 @@ global record jon
         b: integer
         a: integer
 
-        new: function(r: integer, g: integer, b: integer, a?: integer): Color
+        new: function(r: integer, g: integer, b: integer, a?: integer): self
     end
 
     record graphics
